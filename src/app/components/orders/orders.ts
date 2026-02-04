@@ -4,15 +4,31 @@ import { Order } from '../../interfaces/order.interface';
 import { HttpClient } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
 import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { OrderStatus } from '../../enums/order.enum';
+import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-orders',
-  imports: [MatTableModule, DecimalPipe, MatPaginatorModule],
+  imports: [MatTableModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatCheckboxModule,
+    MatPaginatorModule,
+    MatCardModule,
+    DecimalPipe,
+    ReactiveFormsModule],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })
 export class Orders implements OnInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  filterForm!: FormGroup;
 
   displayedColumns = signal([
     'id',
@@ -23,20 +39,24 @@ export class Orders implements OnInit {
   ]);
 
   dataSource = signal<Order[]>([]);
+  filterValues = signal<any>({});
 
   pageSize = signal(5);
   pageIndex = signal(0);
 
-  paginatedData = computed(() => {
-    const start = this.pageIndex() * this.pageSize();
-    const end = start + this.pageSize();
-    return this.dataSource().slice(start, end);
-  });
-
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private fb: FormBuilder) { }
 
 
   ngOnInit(): void {
+    this.filterForm = this.fb.group({
+      startDate: [''],
+      endDate: [''],
+      status: [''],
+      paymentMethod: [''],
+      completedOnly: [false],
+      search: [''],
+    });
+
     this.http
       .get<any>('mockdata.json')
       .subscribe((response) => {
@@ -51,7 +71,29 @@ export class Orders implements OnInit {
         }))
         )
       });
+
+    this.filterForm.valueChanges.subscribe(values => this.filterValues.set(values));
   }
+
+  filteredData = computed(() => {
+    const { startDate, endDate, status, paymentMethod, completedOnly, search } = this.filterValues();
+    return this.dataSource().filter(order => {
+      const orderDate = new Date(order.date);
+      if (startDate && orderDate < new Date(startDate)) return false;
+      if (endDate && orderDate > new Date(endDate)) return false;
+      if (status && order.status !== status) return false;
+      if (paymentMethod && order.paymentMethod !== paymentMethod) return false;
+      if (completedOnly && order.status !== OrderStatus.completed) return false;
+      if (search && !order.id.toLowerCase().includes(search.toLowerCase())) return false;
+      return true;
+    });
+  });
+
+  paginatedData = computed(() => {
+    const start = this.pageIndex() * this.pageSize();
+    const end = start + this.pageSize();
+    return this.filteredData().slice(start, end);
+  });
 
   onPageChange(event: PageEvent) {
     this.pageIndex.set(event.pageIndex);
