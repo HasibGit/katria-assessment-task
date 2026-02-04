@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
 import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { OrderStatus } from '../../enums/order.enum';
+import { OrderStatus, PaymentMethod } from '../../enums/order.enum';
 import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -43,6 +43,9 @@ export class Orders implements OnInit {
 
   pageSize = signal(5);
   pageIndex = signal(0);
+
+  paymentMethods = PaymentMethod;
+  orderStatus = OrderStatus;
 
   constructor(private http: HttpClient, private fb: FormBuilder) { }
 

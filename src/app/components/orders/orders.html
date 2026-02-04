@@ -1,6 +1,7 @@
 <mat-card class="filter-card">
   <form [formGroup]="filterForm" class="filter-form">
     <div class="filter-row">
+      <mat-checkbox formControlName="completedOnly">Show only completed</mat-checkbox>
 
       <mat-form-field appearance="outline">
         <mat-label>From Date</mat-label>
@@ -16,10 +17,10 @@
         <mat-label>Status</mat-label>
         <mat-select formControlName="status">
           <mat-option value="">All</mat-option>
-          <mat-option value="COMPLETED">Completed</mat-option>
-          <mat-option value="PENDING">Pending</mat-option>
-          <mat-option value="CANCELLED">Cancelled</mat-option>
-          <mat-option value="REFUNDED">Refunded</mat-option>
+          <mat-option [value]="orderStatus.completed">Completed</mat-option>
+          <mat-option [value]="orderStatus.pending">Pending</mat-option>
+          <mat-option [value]="orderStatus.cancelled">Cancelled</mat-option>
+          <mat-option [value]="orderStatus.refunded">Refunded</mat-option>
         </mat-select>
       </mat-form-field>
 
@@ -27,12 +28,11 @@
         <mat-label>Payment</mat-label>
         <mat-select formControlName="paymentMethod">
           <mat-option value="">All</mat-option>
-          <mat-option value="ONLINE">Online</mat-option>
-          <mat-option value="CARD">Card</mat-option>
+          <mat-option [value]="paymentMethods.online">Online</mat-option>
+          <mat-option [value]="paymentMethods.card">Card</mat-option>
+          <mat-option [value]="paymentMethods.cash">Cash</mat-option>
         </mat-select>
       </mat-form-field>
-
-      <mat-checkbox formControlName="completedOnly">Show only completed</mat-checkbox>
 
       <mat-form-field appearance="outline" class="search-field">
         <mat-label>Search Order ID</mat-label>
