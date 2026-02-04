@@ -1,12 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
+import { Order } from '../../interfaces/order.interface';
+import { HttpClient } from '@angular/common/http';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-orders',
-  imports: [MatTableModule],
+  imports: [MatTableModule, DecimalPipe],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })
-export class Orders {
+export class Orders implements OnInit {
+  displayedColumns: string[] = [
+    'id',
+    'date',
+    'status',
+    'paymentMethod',
+    'total',
+  ];
 
+  dataSource: Order[] = [];
+
+  constructor(private http: HttpClient) { }
+
+
+  ngOnInit(): void {
+    this.http
+      .get<any>('mockdata.json')
+      .subscribe((response) => {
+        this.dataSource = response.data.map((order: any) => ({
+          id: order.orderId,
+          date: order.orderDate,
+          status: order.status,
+          paymentMethod: order.paymentMethod,
+          total: order.totalAmount,
+        }));
+      });
+  }
 }
