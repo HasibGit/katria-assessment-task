@@ -8,6 +8,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatTableModule } from '@angular/material/table';
 import { Order } from '../../interfaces/order.interface';
 import { OrderStatus } from '../../enums/order.enum';
+import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatSelectModule } from '@angular/material/select';
+import { MatNativeDateModule } from '@angular/material/core';
 
 @Component({
   selector: 'app-analytics',
@@ -15,9 +18,10 @@ import { OrderStatus } from '../../enums/order.enum';
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
+    MatSelectModule,
     MatCardModule,
     MatTableModule,
-    DecimalPipe],
+    DecimalPipe, MatDatepickerModule, MatNativeDateModule,],
   templateUrl: './analytics.html',
   styleUrl: './analytics.scss',
 })
@@ -25,6 +29,21 @@ export class Analytics implements OnInit {
   filterForm!: FormGroup;
   dataSource = signal<Order[]>([]);
   filterValues = signal<{ year?: number; month?: number }>({});
+
+  months = [
+    { value: 1, label: 'January' },
+    { value: 2, label: 'February' },
+    { value: 3, label: 'March' },
+    { value: 4, label: 'April' },
+    { value: 5, label: 'May' },
+    { value: 6, label: 'June' },
+    { value: 7, label: 'July' },
+    { value: 8, label: 'August' },
+    { value: 9, label: 'September' },
+    { value: 10, label: 'October' },
+    { value: 11, label: 'November' },
+    { value: 12, label: 'December' },
+  ];
 
   constructor(private http: HttpClient, private fb: FormBuilder) { }
 
@@ -45,6 +64,12 @@ export class Analytics implements OnInit {
 
     this.filterForm.valueChanges.subscribe(values => this.filterValues.set(values));
   }
+
+  onYearSelected(event: Date, picker: MatDatepicker<Date>) {
+    this.filterForm.get('year')?.setValue(event.getFullYear());
+    picker.close();
+  }
+
 
   // Filter completed orders by selected year & month
   filteredData = computed(() => {
