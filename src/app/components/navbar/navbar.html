@@ -1,1 +1,14 @@
-<p>navbar works!</p>
+<mat-toolbar class="toolbar">
+  <span>Katria</span>
+  <span class="example-spacer"></span>
+
+  <div class="navbar-buttons">
+    <button matButton routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+      Orders
+    </button>
+    <button matButton routerLink="/analytics" routerLinkActive="active-link">
+      Analytics
+    </button>
+  </div>
+
+</mat-toolbar>
