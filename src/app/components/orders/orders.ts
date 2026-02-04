@@ -2,7 +2,7 @@ import { Component, computed, OnInit, signal, ViewChild } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { Order } from '../../interfaces/order.interface';
 import { HttpClient } from '@angular/common/http';
-import { DecimalPipe } from '@angular/common';
+import { CommonModule, DecimalPipe } from '@angular/common';
 import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { OrderStatus, PaymentMethod } from '../../enums/order.enum';
@@ -13,10 +13,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-orders',
-  imports: [MatTableModule,
+  imports: [CommonModule, MatTableModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
@@ -26,12 +28,14 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
     DecimalPipe,
     ReactiveFormsModule,
     MatDatepickerModule,
-    MatNativeDateModule,],
+    MatNativeDateModule,
+    MatSidenavModule, MatIconModule],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })
 export class Orders implements OnInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild('drawer') drawer!: MatDrawer;
   filterForm!: FormGroup;
 
   displayedColumns = signal([
@@ -50,6 +54,8 @@ export class Orders implements OnInit {
 
   paymentMethods = PaymentMethod;
   orderStatus = OrderStatus;
+
+  selectedOrder = signal<Order | null>(null);
 
   constructor(private http: HttpClient, private fb: FormBuilder) { }
 
@@ -105,5 +111,10 @@ export class Orders implements OnInit {
   onPageChange(event: PageEvent) {
     this.pageIndex.set(event.pageIndex);
     this.pageSize.set(event.pageSize);
+  }
+
+  openDrawer(order: Order) {
+    this.selectedOrder.set(order);
+    this.drawer.open();
   }
 }

@@ -1,93 +1,135 @@
-<mat-card class="filter-card">
-  <form [formGroup]="filterForm" class="filter-form">
-    <div class="filter-row">
-      <mat-checkbox formControlName="completedOnly">Show only completed</mat-checkbox>
+<mat-drawer-container class="orders-container">
 
-      <mat-form-field appearance="outline">
-        <mat-label>From Date</mat-label>
-        <input matInput [matDatepicker]="fromPicker" formControlName="startDate">
-        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
-        <mat-datepicker #fromPicker></mat-datepicker>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>To Date</mat-label>
-        <input matInput [matDatepicker]="toPicker" formControlName="endDate">
-        <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
-        <mat-datepicker #toPicker></mat-datepicker>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>Status</mat-label>
-        <mat-select formControlName="status">
-          <mat-option value="">All</mat-option>
-          <mat-option [value]="orderStatus.completed">Completed</mat-option>
-          <mat-option [value]="orderStatus.pending">Pending</mat-option>
-          <mat-option [value]="orderStatus.cancelled">Cancelled</mat-option>
-          <mat-option [value]="orderStatus.refunded">Refunded</mat-option>
-        </mat-select>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>Payment</mat-label>
-        <mat-select formControlName="paymentMethod">
-          <mat-option value="">All</mat-option>
-          <mat-option [value]="paymentMethods.online">Online</mat-option>
-          <mat-option [value]="paymentMethods.card">Card</mat-option>
-          <mat-option [value]="paymentMethods.cash">Cash</mat-option>
-        </mat-select>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="search-field">
-        <mat-label>Search Order ID</mat-label>
-        <input matInput type="text" formControlName="search">
-      </mat-form-field>
-
+  <!-- Drawer -->
+  <mat-drawer #drawer mode="over" position="end" class="order-drawer" autosize>
+    <div class="drawer-header">
+      <h2>Order Details</h2>
+      <button mat-icon-button (click)="drawer.close()">
+        <mat-icon>close</mat-icon>
+      </button>
     </div>
-  </form>
-</mat-card>
 
-<section class="table-container mat-elevation-z8" tabindex="0">
-  <table mat-table [dataSource]="paginatedData()">
+    <div *ngIf="selectedOrder() as order" class="drawer-content">
+      <p><strong>Order ID:</strong> {{ order.id }}</p>
+      <p><strong>Date:</strong> {{ order.date }}</p>
+      <p><strong>Status:</strong> {{ order.status }}</p>
+      <p><strong>Payment Method:</strong> {{ order.paymentMethod }}</p>
+      <p><strong>Total:</strong> {{ order.total | number:'1.2-2' }}</p>
 
-    <!-- Order ID -->
-    <ng-container matColumnDef="id">
-      <th mat-header-cell *matHeaderCellDef> Order ID </th>
-      <td mat-cell *matCellDef="let order"> {{ order.id }} </td>
-    </ng-container>
+      <h3>Customer Info</h3>
+      <p><strong>Name:</strong> {{ order.customer.name }}</p>
+      <p><strong>ID:</strong> {{ order.customer.id }}</p>
 
-    <!-- Date -->
-    <ng-container matColumnDef="date">
-      <th mat-header-cell *matHeaderCellDef> Date </th>
-      <td mat-cell *matCellDef="let order"> {{ order.date }} </td>
-    </ng-container>
+      <h3>Items</h3>
+      <table class="items-table">
+        <tr>
+          <th>Name</th>
+          <th>Quantity</th>
+          <th>Price</th>
+        </tr>
+        <tr *ngFor="let item of order.items">
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price | number:'1.2-2' }}</td>
+        </tr>
+      </table>
+    </div>
+  </mat-drawer>
 
-    <!-- Status -->
-    <ng-container matColumnDef="status">
-      <th mat-header-cell *matHeaderCellDef> Status </th>
-      <td mat-cell *matCellDef="let order"> {{ order.status }} </td>
-    </ng-container>
+  <div class="table-wrapper">
+    <mat-card class="filter-card">
+      <form [formGroup]="filterForm" class="filter-form">
+        <div class="filter-row">
+          <mat-checkbox formControlName="completedOnly">Show only completed</mat-checkbox>
 
-    <!-- Payment -->
-    <ng-container matColumnDef="paymentMethod">
-      <th mat-header-cell *matHeaderCellDef> Payment </th>
-      <td mat-cell *matCellDef="let order">
-        {{ order.paymentMethod }}
-      </td>
-    </ng-container>
+          <mat-form-field appearance="outline">
+            <mat-label>From Date</mat-label>
+            <input matInput [matDatepicker]="fromPicker" formControlName="startDate">
+            <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+            <mat-datepicker #fromPicker></mat-datepicker>
+          </mat-form-field>
 
-    <!-- Total -->
-    <ng-container matColumnDef="total">
-      <th mat-header-cell *matHeaderCellDef> Total </th>
-      <td mat-cell *matCellDef="let order">
-        {{ order.total | number:'1.2-2' }}
-      </td>
-    </ng-container>
+          <mat-form-field appearance="outline">
+            <mat-label>To Date</mat-label>
+            <input matInput [matDatepicker]="toPicker" formControlName="endDate">
+            <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+            <mat-datepicker #toPicker></mat-datepicker>
+          </mat-form-field>
 
-    <tr mat-header-row *matHeaderRowDef="displayedColumns(); sticky: true"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns()"></tr>
-  </table>
-</section>
-<mat-paginator [length]="dataSource().length" [pageSize]="pageSize()" [pageIndex]="pageIndex()"
-  [pageSizeOptions]="[5, 10, 25, 100, 500]" aria-label="Select page of orders" (page)="onPageChange($event)">
-</mat-paginator>
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="">All</mat-option>
+              <mat-option [value]="orderStatus.completed">Completed</mat-option>
+              <mat-option [value]="orderStatus.pending">Pending</mat-option>
+              <mat-option [value]="orderStatus.cancelled">Cancelled</mat-option>
+              <mat-option [value]="orderStatus.refunded">Refunded</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Payment</mat-label>
+            <mat-select formControlName="paymentMethod">
+              <mat-option value="">All</mat-option>
+              <mat-option [value]="paymentMethods.online">Online</mat-option>
+              <mat-option [value]="paymentMethods.card">Card</mat-option>
+              <mat-option [value]="paymentMethods.cash">Cash</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Search Order ID</mat-label>
+            <input matInput type="text" formControlName="search">
+          </mat-form-field>
+
+        </div>
+      </form>
+    </mat-card>
+
+    <section class="table-container mat-elevation-z8" tabindex="0">
+      <table mat-table [dataSource]="paginatedData()">
+
+        <!-- Order ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef> Order ID </th>
+          <td mat-cell *matCellDef="let order"> {{ order.id }} </td>
+        </ng-container>
+
+        <!-- Date -->
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef> Date </th>
+          <td mat-cell *matCellDef="let order"> {{ order.date }} </td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> Status </th>
+          <td mat-cell *matCellDef="let order"> {{ order.status }} </td>
+        </ng-container>
+
+        <!-- Payment -->
+        <ng-container matColumnDef="paymentMethod">
+          <th mat-header-cell *matHeaderCellDef> Payment </th>
+          <td mat-cell *matCellDef="let order">
+            {{ order.paymentMethod }}
+          </td>
+        </ng-container>
+
+        <!-- Total -->
+        <ng-container matColumnDef="total">
+          <th mat-header-cell *matHeaderCellDef> Total </th>
+          <td mat-cell *matCellDef="let order">
+            {{ order.total | number:'1.2-2' }}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns(); sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns()" (click)="openDrawer(row)"></tr>
+      </table>
+    </section>
+    <mat-paginator [length]="dataSource().length" [pageSize]="pageSize()" [pageIndex]="pageIndex()"
+      [pageSizeOptions]="[5, 10, 25, 100, 500]" aria-label="Select page of orders" (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+
+</mat-drawer-container>
