@@ -1,0 +1,14 @@
+.filter-row {
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: right;
+  align-items: center;
+  gap: 16px;
+}
+
+.table-container {
+  margin: 24px;
+  max-height: 600px;
+  overflow: auto;
+}
