@@ -42,9 +42,11 @@ export class Orders implements OnInit {
       .subscribe((response) => {
         this.dataSource.set(response.data.map((order: any) => ({
           id: order.orderId,
+          customer: order.customer,
           date: order.orderDate,
           status: order.status,
           paymentMethod: order.paymentMethod,
+          items: order.items,
           total: order.totalAmount,
         }))
         )
