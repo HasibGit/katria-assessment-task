@@ -11,6 +11,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 
 @Component({
   selector: 'app-orders',
@@ -22,7 +24,9 @@ import { MatSelectModule } from '@angular/material/select';
     MatPaginatorModule,
     MatCardModule,
     DecimalPipe,
-    ReactiveFormsModule],
+    ReactiveFormsModule,
+    MatDatepickerModule,
+    MatNativeDateModule,],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })

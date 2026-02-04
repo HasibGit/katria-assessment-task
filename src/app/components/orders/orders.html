@@ -5,12 +5,16 @@
 
       <mat-form-field appearance="outline">
         <mat-label>From Date</mat-label>
-        <input matInput type="date" formControlName="startDate">
+        <input matInput [matDatepicker]="fromPicker" formControlName="startDate">
+        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>To Date</mat-label>
-        <input matInput type="date" formControlName="endDate">
+        <input matInput [matDatepicker]="toPicker" formControlName="endDate">
+        <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+        <mat-datepicker #toPicker></mat-datepicker>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
