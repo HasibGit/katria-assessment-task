@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { Order } from '../../interfaces/order.interface';
 import { HttpClient } from '@angular/common/http';
@@ -11,15 +11,15 @@ import { DecimalPipe } from '@angular/common';
   styleUrl: './orders.scss',
 })
 export class Orders implements OnInit {
-  displayedColumns: string[] = [
+  displayedColumns = signal([
     'id',
     'date',
     'status',
     'paymentMethod',
     'total',
-  ];
+  ]);
 
-  dataSource: Order[] = [];
+  dataSource = signal<Order[]>([]);
 
   constructor(private http: HttpClient) { }
 
@@ -28,13 +28,14 @@ export class Orders implements OnInit {
     this.http
       .get<any>('mockdata.json')
       .subscribe((response) => {
-        this.dataSource = response.data.map((order: any) => ({
+        this.dataSource.set(response.data.map((order: any) => ({
           id: order.orderId,
           date: order.orderDate,
           status: order.status,
           paymentMethod: order.paymentMethod,
           total: order.totalAmount,
-        }));
+        }))
+        )
       });
   }
 }
