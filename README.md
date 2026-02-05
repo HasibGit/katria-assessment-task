@@ -1,59 +1,127 @@
-# KatriaAssessmentTask
+# Katria Assessment Task
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+A lightweight **Angular 21** project demonstrating an order management dashboard and analytics page. Built with **Angular Material**, **Reactive Forms**, and modern Angular signals for state management.
 
-## Development server
+---
 
-To start a local development server, run:
+## Table of Contents
 
-```bash
-ng serve
-```
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Setup & Installation](#setup--installation)
+- [Usage](#usage)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Features
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Orders Dashboard**
+  - View all orders in a paginated table.
+  - Filter orders by date, status, payment method, and search query.
+  - Click an order to view detailed information in a drawer.
+  - Enhanced UI with Angular Material components
 
-```bash
-ng generate component component-name
-```
+- **Order Details Drawer**
+  - Shows order info: ID, status, total, payment method.
+  - Customer info and ordered items with formatted tables.
+  - Clean, responsive design.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Analytics Page**
+  - Filter completed orders by year and month.
+  - View daily revenue summaries.
+  - Easily extendable for future analytics features.
 
-```bash
-ng generate --help
-```
+- **Reactive Filters**
+  - Filters update the table in real-time using Angular reactive forms and signals.
 
-## Building
+- **Performance Centric**
+  - Both orders and analytics table using deferred rendering and trackBy for maximum ui optimization
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## Tech Stack
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- **Framework:** Angular 21
+- **UI Components:** Angular Material, Angular CDK
+- **State Management:** Angular signals and computed values
+- **Forms:** Reactive Forms
+- **TypeScript:** v5.9.x
+- **Build Tool:** Angular CLI
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Project Structure
 
-```bash
-ng test
-```
+src/
+├── app/
+│ ├── components/
+│ │ ├── orders/
+│ │ │ ├── orders.ts
+│ │ │ ├── orders.html
+│ │ │ ├── orders.scss
+│ │ ├── order-details/
+│ │ │ ├── order-details.ts
+│ │ │ ├── order-details.html
+│ │ │ ├── order-details.scss
+│ │ ├── orders-filters/
+│ │ │ ├── orders-filters.ts
+│ │ │ ├── orders-filters.html
+│ │ │ ├── orders-filters.scss
+│ │ ├── analytics/
+│ │ │ ├── analytics.ts
+│ │ │ ├── analytics.html
+│ │ │ ├── analytics.scss
+│ │ ├── navbar/
+│ │ │ ├── navbar.ts
+│ │ │ ├── navbar.html
+│ │ │ ├── navbar.scss
+│ ├── enums/
+│ │ ├── order.enum.ts
+│ ├── interfaces/
+│ │ ├── order.interface.ts
+│ ├── services/
+│ │ ├── order.service.ts
+├── assets/
+├── environments/
+├── index.html
 
-## Running end-to-end tests
+--
 
-For end-to-end (e2e) testing, run:
+## Setup & Installation
 
-```bash
-ng e2e
-```
+1. **Clone the repository**
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+   ```bash
+   git clone <repository_url>
+   cd katria-assessment-task
 
-## Additional Resources
+   ```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+2. **Install dependencies**
+
+   ```bash
+   npm install
+
+   ```
+
+3. **Run the project**
+   ```bash
+   npm start
+   ```
+
+## Usage
+
+**Orders Page**
+
+- Select filters from the sidebar or top bar to filter orders.
+
+- Click an order to open the details drawer.
+
+- View customer info and items neatly organized in cards and tables.
+
+**Analytics Page**
+
+- Choose a year and month to view revenue statistics.
+
+- Daily revenue is calculated from completed orders automatically.
