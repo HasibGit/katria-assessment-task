@@ -1,11 +1,11 @@
 .table-container {
   margin: 24px;
-  max-height: 600px;
+  height: 600px;
   overflow: auto;
-}
 
-table {
-  width: 100%;
+  table {
+    width: 100%;
+  }
 }
 
 .filter-row {

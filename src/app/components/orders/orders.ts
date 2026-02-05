@@ -15,6 +15,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
   selector: 'app-orders',
@@ -29,7 +30,7 @@ import { MatIconModule } from '@angular/material/icon';
     ReactiveFormsModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatSidenavModule, MatIconModule],
+    MatSidenavModule, MatIconModule, ScrollingModule],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })
@@ -56,6 +57,8 @@ export class Orders implements OnInit {
   orderStatus = OrderStatus;
 
   selectedOrder = signal<Order | null>(null);
+
+  trackBy = (index: number, order: Order) => order.id;
 
   constructor(private http: HttpClient, private fb: FormBuilder) { }
 
