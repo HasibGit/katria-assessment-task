@@ -76,28 +76,6 @@ export class Orders implements OnInit {
     this.loadOrders();
   }
 
-  filteredData = computed(() => {
-    const { startDate, endDate, status, paymentMethod, completedOnly, search } = this.filterValues();
-
-    return this.dataSource().filter(order => {
-      const orderDate = new Date(order.date);
-
-      if (startDate && orderDate < new Date(startDate)) return false;
-
-      if (endDate && orderDate > new Date(endDate)) return false;
-
-      if (status && order.status !== status) return false;
-
-      if (paymentMethod && order.paymentMethod !== paymentMethod) return false;
-
-      if (completedOnly && order.status !== OrderStatus.completed) return false;
-
-      if (search && !order.id.toLowerCase().includes(search.toLowerCase())) return false;
-
-      return true;
-    });
-  });
-
   paginatedData = computed(() => {
     const start = this.pageIndex() * this.pageSize();
     const end = start + this.pageSize();
@@ -122,6 +100,28 @@ export class Orders implements OnInit {
       rowCount * this.ROW_HEIGHT;
 
     return Math.min(totalHeight, this.MAX_HEIGHT);
+  });
+
+  private filteredData = computed(() => {
+    const { startDate, endDate, status, paymentMethod, completedOnly, search } = this.filterValues();
+
+    return this.dataSource().filter(order => {
+      const orderDate = new Date(order.date);
+
+      if (startDate && orderDate < new Date(startDate)) return false;
+
+      if (endDate && orderDate > new Date(endDate)) return false;
+
+      if (status && order.status !== status) return false;
+
+      if (paymentMethod && order.paymentMethod !== paymentMethod) return false;
+
+      if (completedOnly && order.status !== OrderStatus.completed) return false;
+
+      if (search && !order.id.toLowerCase().includes(search.toLowerCase())) return false;
+
+      return true;
+    });
   });
 
   private loadOrders(): void {
