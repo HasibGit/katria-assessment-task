@@ -18,28 +18,28 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { OrderService } from '../../services/order.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { OrderDetails } from "../order-details/order-details";
+import { OrdersFilters } from "../orders-filters/orders-filters";
 
 @Component({
   selector: 'app-orders',
-  imports: [CommonModule, MatTableModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatCheckboxModule,
+  imports: [
+    CommonModule,
+    MatTableModule,
     MatPaginatorModule,
     MatCardModule,
     DecimalPipe,
-    ReactiveFormsModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
-    MatSidenavModule, MatIconModule, ScrollingModule, OrderDetails],
+    MatSidenavModule,
+    MatIconModule,
+    ScrollingModule,
+    OrderDetails,
+    OrdersFilters
+  ],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })
 export class Orders implements OnInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild('drawer') drawer!: MatDrawer;
-  filterForm!: FormGroup;
 
   displayedColumns = signal([
     'id',
@@ -73,9 +73,7 @@ export class Orders implements OnInit {
 
 
   ngOnInit(): void {
-    this.initializeForm();
     this.loadOrders();
-    this.subscribeToFilterValueChangeEvent();
   }
 
   filteredData = computed(() => {
@@ -118,24 +116,9 @@ export class Orders implements OnInit {
     return Math.min(totalHeight, this.MAX_HEIGHT);
   });
 
-  private initializeForm(): void {
-    this.filterForm = this.fb.group({
-      startDate: [''],
-      endDate: [''],
-      status: [''],
-      paymentMethod: [''],
-      completedOnly: [false],
-      search: [''],
-    });
-  }
-
   private loadOrders(): void {
     this.orderService.getOrders().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(orders => {
       this.dataSource.set(orders);
     });
-  }
-
-  private subscribeToFilterValueChangeEvent(): void {
-    this.filterForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(values => this.filterValues.set(values));
   }
 }

@@ -1,0 +1,47 @@
+<mat-card class="filter-card">
+  <form [formGroup]="filterForm" class="filter-form">
+    <div class="filter-row">
+      <mat-checkbox formControlName="completedOnly">Show only completed</mat-checkbox>
+
+      <mat-form-field appearance="outline">
+        <mat-label>From Date</mat-label>
+        <input matInput [matDatepicker]="fromPicker" formControlName="startDate">
+        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>To Date</mat-label>
+        <input matInput [matDatepicker]="toPicker" formControlName="endDate">
+        <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+        <mat-datepicker #toPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="">All</mat-option>
+          <mat-option [value]="orderStatus.completed">Completed</mat-option>
+          <mat-option [value]="orderStatus.pending">Pending</mat-option>
+          <mat-option [value]="orderStatus.cancelled">Cancelled</mat-option>
+          <mat-option [value]="orderStatus.refunded">Refunded</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Payment</mat-label>
+        <mat-select formControlName="paymentMethod">
+          <mat-option value="">All</mat-option>
+          <mat-option [value]="paymentMethods.online">Online</mat-option>
+          <mat-option [value]="paymentMethods.card">Card</mat-option>
+          <mat-option [value]="paymentMethods.cash">Cash</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Order ID</mat-label>
+        <input matInput type="text" formControlName="search">
+      </mat-form-field>
+    </div>
+  </form>
+</mat-card>
