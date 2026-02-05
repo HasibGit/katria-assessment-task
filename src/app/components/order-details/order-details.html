@@ -13,9 +13,13 @@
   <p><strong>Payment Method:</strong> {{ order.paymentMethod }}</p>
   <p><strong>Total:</strong> {{ (order.total | number:'1.2-2')}}</p>
 
+  <hr style="margin-top: 16px;">
+
   <h3>Customer Info</h3>
   <p><strong>Name:</strong> {{ order.customer.name}}</p>
   <p><strong>ID:</strong> {{ order.customer.id}}</p>
+
+  <hr style="margin-top: 16px;">
 
   <h3>Items</h3>
   <table class="items-table">
