@@ -9,6 +9,10 @@
 
 .table-container {
   margin: 24px;
-  max-height: 600px;
+  height: 400px;
   overflow: auto;
+
+  table {
+    width: 100%;
+  }
 }

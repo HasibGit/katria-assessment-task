@@ -11,6 +11,7 @@ import { OrderStatus } from '../../enums/order.enum';
 import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSelectModule } from '@angular/material/select';
 import { MatNativeDateModule } from '@angular/material/core';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
   selector: 'app-analytics',
@@ -21,7 +22,7 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatSelectModule,
     MatCardModule,
     MatTableModule,
-    DecimalPipe, MatDatepickerModule, MatNativeDateModule,],
+    DecimalPipe, MatDatepickerModule, MatNativeDateModule, ScrollingModule],
   templateUrl: './analytics.html',
   styleUrl: './analytics.scss',
 })
@@ -44,6 +45,8 @@ export class Analytics implements OnInit {
     { value: 11, label: 'November' },
     { value: 12, label: 'December' },
   ];
+
+  trackBy = (index: number, revenue: { date: string; revenue: number; }) => revenue.date;
 
   constructor(private http: HttpClient, private fb: FormBuilder) { }
 
