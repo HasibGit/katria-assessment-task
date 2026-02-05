@@ -1,7 +1,6 @@
 import { Component, computed, OnInit, signal, ViewChild } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { Order } from '../../interfaces/order.interface';
-import { HttpClient } from '@angular/common/http';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -16,6 +15,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { ScrollingModule } from '@angular/cdk/scrolling';
+import { OrderService } from '../../services/order.service';
 
 @Component({
   selector: 'app-orders',
@@ -64,7 +64,7 @@ export class Orders implements OnInit {
   readonly HEADER_HEIGHT = 56;
   readonly MAX_HEIGHT = 600;
 
-  constructor(private http: HttpClient, private fb: FormBuilder) { }
+  constructor(private orderService: OrderService, private fb: FormBuilder) { }
 
 
   ngOnInit(): void {
@@ -77,20 +77,9 @@ export class Orders implements OnInit {
       search: [''],
     });
 
-    this.http
-      .get<any>('mockdata.json')
-      .subscribe((response) => {
-        this.dataSource.set(response.data.map((order: any) => ({
-          id: order.orderId,
-          customer: order.customer,
-          date: order.orderDate,
-          status: order.status,
-          paymentMethod: order.paymentMethod,
-          items: order.items,
-          total: order.totalAmount,
-        }))
-        )
-      });
+    this.orderService.getOrders().subscribe(orders => {
+      this.dataSource.set(orders);
+    });
 
     this.filterForm.valueChanges.subscribe(values => this.filterValues.set(values));
   }

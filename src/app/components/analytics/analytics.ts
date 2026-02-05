@@ -1,6 +1,5 @@
 import { CommonModule, DecimalPipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component, computed, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,6 +11,8 @@ import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker
 import { MatSelectModule } from '@angular/material/select';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ScrollingModule } from '@angular/cdk/scrolling';
+import { OrderService } from '../../services/order.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-analytics',
@@ -48,7 +49,9 @@ export class Analytics implements OnInit {
 
   trackBy = (index: number, revenue: { date: string; revenue: number; }) => revenue.date;
 
-  constructor(private http: HttpClient, private fb: FormBuilder) { }
+  private destroyRef = inject(DestroyRef);
+
+  constructor(private orderService: OrderService, private fb: FormBuilder) { }
 
   ngOnInit(): void {
     this.filterForm = this.fb.group({
@@ -56,14 +59,9 @@ export class Analytics implements OnInit {
       month: ['']
     });
 
-    this.http.get<any>('mockdata.json').subscribe(res => {
-      this.dataSource.set(res.data.map((order: any) => ({
-        id: order.orderId,
-        date: order.orderDate,
-        status: order.status,
-        total: order.totalAmount
-      })));
-    });
+    this.orderService.getOrders().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(orders => {
+      this.dataSource.set(orders);
+    })
 
     this.filterForm.valueChanges.subscribe(values => this.filterValues.set(values));
   }
