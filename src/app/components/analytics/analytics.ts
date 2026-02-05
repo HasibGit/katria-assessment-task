@@ -71,30 +71,27 @@ export class Analytics implements OnInit {
     picker.close();
   }
 
-
-  // Filter completed orders by selected year & month
   filteredData = computed(() => {
     const { year, month } = this.filterValues();
     return this.dataSource().filter(order => {
       if (order.status !== OrderStatus.completed) return false;
       const orderDate = new Date(order.date);
       if (year && orderDate.getFullYear() !== +year) return false;
-      if (month && orderDate.getMonth() + 1 !== +month) return false; // JS month is 0-based
+      if (month && orderDate.getMonth() + 1 !== +month) return false;
       return true;
     });
   });
 
-  // Group by day & sum revenue
   dailyRevenue = computed(() => {
     const revenueMap: Record<string, number> = {};
     this.filteredData().forEach(order => {
-      const day = order.date.split('T')[0]; // YYYY-MM-DD
+      const day = order.date.split('T')[0];
       revenueMap[day] = (revenueMap[day] || 0) + order.total;
     });
 
     return Object.entries(revenueMap)
       .map(([date, revenue]) => ({ date, revenue }))
-      .sort((a, b) => b.revenue - a.revenue); // descending
+      .sort((a, b) => b.revenue - a.revenue);
   });
 
   totalRevenue = computed(() => {
