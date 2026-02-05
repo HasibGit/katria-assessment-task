@@ -53,38 +53,7 @@ A lightweight **Angular 21** project demonstrating an order management dashboard
 
 ## Project Structure
 
-src/
-├── app/
-│ ├── components/
-│ │ ├── orders/
-│ │ │ ├── orders.ts
-│ │ │ ├── orders.html
-│ │ │ ├── orders.scss
-│ │ ├── order-details/
-│ │ │ ├── order-details.ts
-│ │ │ ├── order-details.html
-│ │ │ ├── order-details.scss
-│ │ ├── orders-filters/
-│ │ │ ├── orders-filters.ts
-│ │ │ ├── orders-filters.html
-│ │ │ ├── orders-filters.scss
-│ │ ├── analytics/
-│ │ │ ├── analytics.ts
-│ │ │ ├── analytics.html
-│ │ │ ├── analytics.scss
-│ │ ├── navbar/
-│ │ │ ├── navbar.ts
-│ │ │ ├── navbar.html
-│ │ │ ├── navbar.scss
-│ ├── enums/
-│ │ ├── order.enum.ts
-│ ├── interfaces/
-│ │ ├── order.interface.ts
-│ ├── services/
-│ │ ├── order.service.ts
-├── assets/
-├── environments/
-├── index.html
+![Project Structure](image.png)
 
 --
 
