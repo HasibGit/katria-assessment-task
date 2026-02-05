@@ -62,7 +62,7 @@ A lightweight **Angular 21** project demonstrating an order management dashboard
 1. **Clone the repository**
 
    ```bash
-   git clone <repository_url>
+   git clone https://github.com/HasibGit/katria-assessment-task
    cd katria-assessment-task
 
    ```
