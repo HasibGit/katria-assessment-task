@@ -8,14 +8,14 @@
 @if(order){
 <div class="drawer-content">
   <p><strong>Order ID:</strong> {{ order.id}}</p>
-  <p><strong>Date:</strong> {{ order.date || 'N/A' }}</p>
+  <p><strong>Date:</strong> {{ order.date}}</p>
   <p><strong>Status:</strong> {{ order.status}}</p>
   <p><strong>Payment Method:</strong> {{ order.paymentMethod }}</p>
-  <p><strong>Total:</strong> {{ (order.total | number:'1.2-2') || 'N/A' }}</p>
+  <p><strong>Total:</strong> {{ (order.total | number:'1.2-2')}}</p>
 
   <h3>Customer Info</h3>
-  <p><strong>Name:</strong> {{ order.customer.name || 'N/A' }}</p>
-  <p><strong>ID:</strong> {{ order.customer.id || 'N/A' }}</p>
+  <p><strong>Name:</strong> {{ order.customer.name}}</p>
+  <p><strong>ID:</strong> {{ order.customer.id}}</p>
 
   <h3>Items</h3>
   <table class="items-table">
@@ -34,5 +34,9 @@
     }
 
   </table>
+</div>
+}@else {
+<div class="drawer-empty">
+  <p>Select an order to view details</p>
 </div>
 }
