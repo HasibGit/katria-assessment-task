@@ -78,14 +78,22 @@ export class Orders implements OnInit {
 
   filteredData = computed(() => {
     const { startDate, endDate, status, paymentMethod, completedOnly, search } = this.filterValues();
+
     return this.dataSource().filter(order => {
       const orderDate = new Date(order.date);
+
       if (startDate && orderDate < new Date(startDate)) return false;
+
       if (endDate && orderDate > new Date(endDate)) return false;
+
       if (status && order.status !== status) return false;
+
       if (paymentMethod && order.paymentMethod !== paymentMethod) return false;
+
       if (completedOnly && order.status !== OrderStatus.completed) return false;
+
       if (search && !order.id.toLowerCase().includes(search.toLowerCase())) return false;
+
       return true;
     });
   });
