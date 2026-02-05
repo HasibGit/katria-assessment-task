@@ -89,7 +89,8 @@
 
 
     <section class="mat-elevation-z8" tabindex="0">
-      <cdk-virtual-scroll-viewport class="table-container" [itemSize]="52" [maxBufferPx]="3000" [minBufferPx]="800">
+      <cdk-virtual-scroll-viewport class="table-container" [style.height.px]="viewportHeight()" [itemSize]="52"
+        [maxBufferPx]="3000" [minBufferPx]="800">
         <table mat-table [dataSource]="paginatedData()" [trackBy]="trackBy">
 
           <!-- Order ID -->

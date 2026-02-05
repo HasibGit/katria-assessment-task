@@ -60,6 +60,10 @@ export class Orders implements OnInit {
 
   trackBy = (index: number, order: Order) => order.id;
 
+  readonly ROW_HEIGHT = 52;
+  readonly HEADER_HEIGHT = 56;
+  readonly MAX_HEIGHT = 600;
+
   constructor(private http: HttpClient, private fb: FormBuilder) { }
 
 
@@ -120,4 +124,14 @@ export class Orders implements OnInit {
     this.selectedOrder.set(order);
     this.drawer.open();
   }
+
+  viewportHeight = computed(() => {
+    const rowCount = this.paginatedData().length;
+
+    const totalHeight =
+      this.HEADER_HEIGHT +
+      rowCount * this.ROW_HEIGHT;
+
+    return Math.min(totalHeight, this.MAX_HEIGHT);
+  });
 }
