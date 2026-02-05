@@ -31,7 +31,7 @@ export class Analytics implements OnInit {
   filterForm!: FormGroup;
   dataSource = signal<Order[]>([]);
   filterValues = signal<{ year?: number; month?: number }>({});
-
+  displayedColumns = ['date', 'revenue'];
   months = [
     { value: 1, label: 'January' },
     { value: 2, label: 'February' },
@@ -95,5 +95,9 @@ export class Analytics implements OnInit {
     return Object.entries(revenueMap)
       .map(([date, revenue]) => ({ date, revenue }))
       .sort((a, b) => b.revenue - a.revenue); // descending
+  });
+
+  totalRevenue = computed(() => {
+    return this.dailyRevenue().reduce((sum, row) => sum + row.revenue, 0);
   });
 }

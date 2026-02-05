@@ -52,7 +52,7 @@ export class Orders implements OnInit {
   dataSource = signal<Order[]>([]);
   filterValues = signal<any>({});
 
-  pageSize = signal(5);
+  pageSize = signal(10);
   pageIndex = signal(0);
 
   paymentMethods = PaymentMethod;
