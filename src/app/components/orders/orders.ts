@@ -17,6 +17,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { OrderService } from '../../services/order.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { OrderDetails } from "../order-details/order-details";
 
 @Component({
   selector: 'app-orders',
@@ -31,7 +32,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     ReactiveFormsModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatSidenavModule, MatIconModule, ScrollingModule],
+    MatSidenavModule, MatIconModule, ScrollingModule, OrderDetails],
   templateUrl: './orders.html',
   styleUrl: './orders.scss',
 })

@@ -1,0 +1,38 @@
+<div class="drawer-header">
+  <h2>Order Details</h2>
+  <button mat-icon-button (click)="closeDrawer.emit()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+@if(order){
+<div class="drawer-content">
+  <p><strong>Order ID:</strong> {{ order.id}}</p>
+  <p><strong>Date:</strong> {{ order.date || 'N/A' }}</p>
+  <p><strong>Status:</strong> {{ order.status}}</p>
+  <p><strong>Payment Method:</strong> {{ order.paymentMethod }}</p>
+  <p><strong>Total:</strong> {{ (order.total | number:'1.2-2') || 'N/A' }}</p>
+
+  <h3>Customer Info</h3>
+  <p><strong>Name:</strong> {{ order.customer.name || 'N/A' }}</p>
+  <p><strong>ID:</strong> {{ order.customer.id || 'N/A' }}</p>
+
+  <h3>Items</h3>
+  <table class="items-table">
+    <tr>
+      <th>Name</th>
+      <th>Quantity</th>
+      <th>Price</th>
+    </tr>
+
+    @for(item of order.items; track $index) {
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.price | number:'1.2-2' }}</td>
+    </tr>
+    }
+
+  </table>
+</div>
+}

@@ -1,38 +1,6 @@
 <mat-drawer-container class="orders-container">
-  <!-- Drawer -->
   <mat-drawer #drawer mode="over" position="end" class="order-drawer" autosize>
-    <div class="drawer-header">
-      <h2>Order Details</h2>
-      <button mat-icon-button (click)="drawer.close()">
-        <mat-icon>close</mat-icon>
-      </button>
-    </div>
-
-    <div *ngIf="selectedOrder() as order" class="drawer-content">
-      <p><strong>Order ID:</strong> {{ order.id }}</p>
-      <p><strong>Date:</strong> {{ order.date }}</p>
-      <p><strong>Status:</strong> {{ order.status }}</p>
-      <p><strong>Payment Method:</strong> {{ order.paymentMethod }}</p>
-      <p><strong>Total:</strong> {{ order.total | number:'1.2-2' }}</p>
-
-      <h3>Customer Info</h3>
-      <p><strong>Name:</strong> {{ order.customer.name }}</p>
-      <p><strong>ID:</strong> {{ order.customer.id }}</p>
-
-      <h3>Items</h3>
-      <table class="items-table">
-        <tr>
-          <th>Name</th>
-          <th>Quantity</th>
-          <th>Price</th>
-        </tr>
-        <tr *ngFor="let item of order.items">
-          <td>{{ item.name }}</td>
-          <td>{{ item.quantity }}</td>
-          <td>{{ item.price | number:'1.2-2' }}</td>
-        </tr>
-      </table>
-    </div>
+    <app-order-details [order]="selectedOrder()" (closeDrawer)="drawer.close()"></app-order-details>
   </mat-drawer>
 
   <div class="table-wrapper">
