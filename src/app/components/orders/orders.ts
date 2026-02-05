@@ -1,4 +1,4 @@
-import { Component, computed, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { Order } from '../../interfaces/order.interface';
 import { CommonModule, DecimalPipe } from '@angular/common';
@@ -16,6 +16,7 @@ import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { OrderService } from '../../services/order.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-orders',
@@ -63,25 +64,17 @@ export class Orders implements OnInit {
   readonly ROW_HEIGHT = 52;
   readonly HEADER_HEIGHT = 56;
   readonly MAX_HEIGHT = 600;
+  readonly PAGE_SIZE_OPTIONS = [5, 10, 25, 100, 500];
+
+  private destroyRef = inject(DestroyRef);
 
   constructor(private orderService: OrderService, private fb: FormBuilder) { }
 
 
   ngOnInit(): void {
-    this.filterForm = this.fb.group({
-      startDate: [''],
-      endDate: [''],
-      status: [''],
-      paymentMethod: [''],
-      completedOnly: [false],
-      search: [''],
-    });
-
-    this.orderService.getOrders().subscribe(orders => {
-      this.dataSource.set(orders);
-    });
-
-    this.filterForm.valueChanges.subscribe(values => this.filterValues.set(values));
+    this.initializeForm();
+    this.loadOrders();
+    this.subscribeToFilterValueChangeEvent();
   }
 
   filteredData = computed(() => {
@@ -123,4 +116,25 @@ export class Orders implements OnInit {
 
     return Math.min(totalHeight, this.MAX_HEIGHT);
   });
+
+  private initializeForm(): void {
+    this.filterForm = this.fb.group({
+      startDate: [''],
+      endDate: [''],
+      status: [''],
+      paymentMethod: [''],
+      completedOnly: [false],
+      search: [''],
+    });
+  }
+
+  private loadOrders(): void {
+    this.orderService.getOrders().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(orders => {
+      this.dataSource.set(orders);
+    });
+  }
+
+  private subscribeToFilterValueChangeEvent(): void {
+    this.filterForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(values => this.filterValues.set(values));
+  }
 }
